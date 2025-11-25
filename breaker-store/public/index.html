@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BREAKER - รองเท้าฟุตซอล</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav id="navbar">
+    <div class="logo">BREAKER</div>
+    <div class="nav-actions">
+      <div id="userArea">
+        <button id="loginOpenBtn">เข้าสู่ระบบ / สมัคร</button>
+      </div>
+      <button id="cartOpenBtn">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="productsSection">
+      <h1>คอลเลคชั่นฟุตซอล</h1>
+      <div style="display:flex; align-items:center; gap:12px; padding:0 20px 12px 20px;">
+        <label for="brandFilter">แบรนด์:</label>
+        <select id="brandFilter"><option>ทั้งหมด</option></select>
+      </div>
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+  </main>
+
+  <!-- Login/Register Modal -->
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="closeAuth">x</button>
+      <h2 id="authTitle">เข้าสู่ระบบ</h2>
+      <form id="authForm">
+        <div id="nameGroup" style="display:none;">
+          <label>ชื่อ-นามสกุล</label>
+          <input id="fullName" autocomplete="name" />
+        </div>
+        <label>อีเมล</label>
+        <input id="email" type="email" autocomplete="email" required />
+        <label>รหัสผ่าน</label>
+        <input id="password" type="password" autocomplete="new-password" required />
+        <button type="submit" id="authSubmit">เข้าสู่ระบบ</button>
+      </form>
+      <div>
+        <a href="#" id="toggleAuth">ยังไม่มีบัญชี? สมัครสมาชิก</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="closeCart">x</button>
+      <h2>ตะกร้าสินค้า</h2>
+      <div id="cartItems"></div>
+      <div id="cartSummary">รวม: ฿<span id="cartTotal">0</span></div>
+      <div class="cart-actions">
+        <button id="checkoutStripeBtn">ชำระด้วยบัตร (Stripe)</button>
+        <button id="checkoutBankBtn">ชำระด้วยโอน/พร้อมเพย์ (อัปโหลดสลิป)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bank transfer modal -->
+  <div class="modal" id="bankModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="closeBank">x</button>
+      <h2>ชำระด้วยโอน / พร้อมเพย์</h2>
+      <p>โอนเงินไปยัง:</p>
+      <ul>
+        <li>ธนาคาร: กสิกรไทย</li>
+        <li>ชื่อบัญชี: บริษัท BREAKER จำกัด</li>
+        <li>เลขที่บัญชี: xxx-x-xxxxx-x</li>
+        <li>เบอร์พร้อมเพย์: 0821867812</li>
+      </ul>
+      <form id="bankForm">
+        <label>อัปโหลดสลิปการโอน (ภาพ)</label>
+        <input type="file" id="slipFile" accept="image/*" required />
+        <button type="submit">ส่งสลิปและสร้างคำสั่งซื้อ</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
